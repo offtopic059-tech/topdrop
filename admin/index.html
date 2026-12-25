@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopDrop admin</title>
+<meta name="claude:search" content="Proba admin panela za TopDrop prodavnicu: lista patika i odeće, forma za dodavanje i izmenu proizvoda sa slikama, brendom, veličinama, bojama i cenama, uz prikaz kartice. Crno-belo-žuti izgled.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#16130f;--mut:#63625c;--line:#dcdad5;--soft:#f4f3f0;--gold:#ffc400;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,p{margin:0}h1{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.03em}h2{font-size:18px;line-height:24px;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{background:var(--ink);color:#fff}.top .wrap{height:64px;display:flex;align-items:center;gap:20px}
+.logo{font-size:24px;text-transform:uppercase;font-weight:300;color:#fff;text-decoration:none}.logo b{font-weight:800}
+.top nav{margin-left:auto;display:flex;gap:4px}.top nav button,.top nav a{height:44px;padding:0 12px;border:0;background:none;color:#fff;font-size:15px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;border-radius:8px}
+.top nav button:hover,.top nav a:hover{background:#2f2b25}.top :focus-visible{outline-color:var(--gold)}
+.proba{background:var(--gold);font-size:14px;line-height:20px;font-weight:600;padding:10px 0}
+.btn{min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--soft)}.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.gold:hover{background:#f0b400}.btn.red{border-color:var(--red);color:var(--red)}.btn[disabled]{opacity:.55;cursor:wait}
+.link{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:left;color:var(--ink)}
+main.wrap{padding:36px 20px 96px}
+.in{width:100%;min-height:50px;padding:10px 14px;border:1px solid #8f8d86;border-radius:10px;background:#fff;font-size:16px}
+textarea.in{min-height:92px;resize:vertical;display:block}
+.in[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+label.f,.f{display:flex;flex-direction:column;gap:6px}.f>span,legend{font-weight:600;font-size:15px}
+.note{font-size:14px;line-height:20px;color:var(--mut)}.err{color:var(--red);font-size:14px;line-height:20px;font-weight:600}
+/* prijava */
+.gate{max-width:460px;margin:24px auto 0;display:flex;flex-direction:column;gap:20px}.gate.wide{max-width:620px}
+.gate form{display:flex;flex-direction:column;gap:18px}.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:var(--ink)}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}ol.steps a{color:var(--ink);font-weight:700}
+/* lista */
+.lhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 200px 200px;gap:10px;margin-bottom:10px}
+.count{padding:10px 0}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) 160px 130px;gap:16px;align-items:center;width:100%;padding:12px 8px 12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.row:hover{background:var(--soft)}.row strong{display:block;font-weight:700;line-height:21px}.row small{font-size:14px;color:var(--mut)}
+.row .pr s{color:var(--mut);font-size:14px;font-weight:400;display:block}.row .pr{font-weight:700}
+.st{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}.st::before{content:"";width:9px;height:9px;border-radius:9px;background:#1fa455;flex:none}.st.off::before{background:#c96a00}
+/* brza izmena u listi */
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;border-top:1px solid var(--line)}.item .row{border-top:0}
+.qk{min-height:44px;padding:0 16px;font-size:14px}.qk[aria-expanded=true]{background:var(--ink);color:#fff}
+.quick{grid-column:1/-1;margin:4px 0 18px;padding:20px;background:var(--soft);border-radius:14px;display:flex;flex-direction:column;gap:20px}
+.quick .chip{background:#fff;border-color:#8f8d86}.quick .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}.quick .chip[aria-pressed=false]{color:var(--mut);text-decoration:line-through}
+.quick .two{max-width:460px}.quick .sum{display:flex;flex-wrap:wrap;gap:10px}
+/* slika na kartici, isto kao na sajtu */
+.stage{position:relative;aspect-ratio:1;overflow:hidden;background:#151413;border-radius:6px}
+.stage>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage>.im{position:absolute;left:7%;top:23%;width:86%;height:49.2%;object-fit:contain;object-position:center bottom}
+.stage.odeca>.im{left:9%;top:9%;width:82%;height:82%;object-position:center}
+.stage.foto>.im{inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+/* forma */
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.form{display:flex;flex-direction:column;gap:34px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}legend{padding:0;margin-bottom:12px;font-size:18px;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seg button{min-height:60px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:18px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:52px;padding:0 15px;border:1px solid transparent;border-radius:999px;background:var(--soft);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.chip:hover{background:#e7e5df}.chip[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.chip.add{background:#fff;border:1px dashed #8f8d86}.dot{width:18px;height:18px;border-radius:18px;border:1px solid rgba(120,118,110,.6)}
+.new{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;background:var(--soft);border-radius:12px}.new .in{flex:1 1 160px;width:auto}.new input[type=color]{width:52px;height:48px;padding:3px;border:1px solid #8f8d86;border-radius:10px;background:#fff}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:18px;border:1.5px dashed #8f8d86;border-radius:14px;text-align:center;cursor:pointer;background:#fff}
+.drop:hover,.drop.over{background:var(--soft);border-color:var(--ink)}.drop b{font-size:17px}.drop:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.pic{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}.pic.main{border:2px solid var(--ink)}
+.pic>img{width:100%;height:auto;min-height:0;flex:none;aspect-ratio:1;object-fit:contain;background:#e9e7e1}.pic .main-t,.pic button{min-height:42px;border:0;background:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.pic .main-t{background:var(--ink);color:#fff}.pic button:hover{background:var(--soft)}.pic button[disabled]{opacity:.5}.pic button+button,.pic .main-t+button{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.unit{position:relative}.unit .in{padding-right:52px}.unit i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;color:var(--mut)}
+.sw{display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer}.sw input{appearance:none;width:48px;height:28px;border-radius:28px;background:#8f8d86;position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:22px;background:#fff;transition:left .15s}.sw input:checked{background:var(--ink)}.sw input:checked::after{left:23px}
+.sw span b{display:block;font-weight:600;line-height:20px}.sw span{font-size:14px;line-height:20px;color:var(--mut)}.sw b{font-size:16px;color:var(--ink)}
+.side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
+.card{border:1px solid #ebe9e4;border-radius:10px;overflow:hidden;background:#fff}.card .stage{border-radius:0}.card .bdg{position:absolute;top:10px;left:10px;padding:4px 8px;background:#e9b52c;font-size:11px;font-weight:800;border-radius:4px}.card .bdg.w{background:#fff}
+.card .c{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px}.card .br{font-size:13px;font-weight:600;color:var(--mut)}.card .n{font-weight:700;line-height:22px}.card .p{margin-top:8px;font-weight:600}.card s{font-size:13px;color:var(--mut);margin-left:6px;font-weight:400}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:26px;border-top:1px solid var(--line)}
+.del{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px;border:1px solid var(--red);border-radius:12px}.del p{flex:1 1 220px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;font-size:15px;line-height:21px;z-index:9;display:flex;gap:14px;align-items:center}
+#msg.bad{background:var(--red)}#msg button{border:0;background:none;color:#fff;text-decoration:underline;min-height:32px;font-weight:700}
+@media(max-width:860px){.edit{grid-template-columns:minmax(0,1fr);gap:28px}.side{position:static;order:-1;display:none}.tools{grid-template-columns:1fr 1fr}.tools .in:first-child{grid-column:1/-1}
+.row{grid-template-columns:72px minmax(0,1fr);gap:4px 14px}.row .stage{grid-row:1/4}.row .pr s{display:inline;margin-left:6px}
+.item{grid-template-columns:minmax(0,1fr)}.item>.qk{justify-self:start;margin:0 0 14px 86px}.quick{padding:16px}.quick .sum .gold{flex:1}
+.acts{position:sticky;bottom:0;background:#fff;padding:12px 0;z-index:4}.acts .gold{flex:1}.top nav button,.top nav a{padding:0 9px;font-size:14px}h1{font-size:28px}.top .wrap{gap:8px}.logo{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="#" id="home" aria-label="TopDrop admin, svi proizvodi"><b>Top</b>Drop</a><nav id="nav" hidden><a id="site" href="../" target="_blank" rel="noopener">Vidi sajt</a><button id="toSet">Lozinka</button><button id="out">Odjavi se</button></nav></div></header>
+<div class="proba" id="proba" hidden><div class="wrap">Ovo je proba. Slobodno dodaj i menjaj, ništa ne ide na pravi sajt i sve se vraća kad osvežiš stranu.</div></div>
+<main class="wrap" id="app"><p class="note">Učitavam…</p></main>
+<div id="msg" role="status" hidden></div>
+<script>
+{
+/* ---------- Podešavanja ---------- */
+const OWNER='offtopic059-tech',REPO='topdrop',BRANCH='main';
+const PROBA=!location.hostname.endsWith('.github.io')&&!window.TD_TEST;
+const BASE=PROBA?'':'../';
+const API='https://api.github.com/repos/'+OWNER+'/'+REPO;
+const BRENDOVI=[['jordan','Jordan'],['nike','Nike'],['adidas','Adidas'],['balenciaga','Balenciaga'],['versace','Versace'],['lacoste','Lacoste'],['premiata','Premiata'],['louisvuitton','Louis Vuitton'],['alexandermcqueen','Alexander McQueen'],['newbalance','New Balance']];
+const BOJE={crna:['Crna','#161615'],bela:['Bela','#f2f1ec'],siva:['Siva','#9b9a95'],bez:['Bež','#d9d0c1'],braon:['Braon','#7a5a48'],zelena:['Zelena','#4f6b57'],maslinasta:['Maslinasta','#6c6b52'],plava:['Plava','#2f5d9e'],crvena:['Crvena','#b8322a'],zuta:['Žuta','#e9b52c'],zlatna:['Zlatna','#c4a265'],roze:['Roze','#e7b8c0'],ljubicasta:['Ljubičasta','#b04fd6']};
+const KATS=[['jakne','Jakne'],['prsluci','Prsluci'],['duksevi','Duksevi'],['dzemperi','Džemperi'],['majice','Majice'],['kosulje','Košulje'],['trenerke','Trenerke'],['pantalone','Pantalone i farmerke'],['sorcevi','Šorcevi'],['kape','Kape i dodaci']];
+const VEL={obuca:Array.from({length:11},(_,i)=>String(35+i)),odeca:['XS','S','M','L','XL','XXL','3XL','Univerzalna']};
+/* ---------- Pomoćno ---------- */
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rsd=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' RSD';
+const slugify=n=>n.toLowerCase().replace(/[čć]/g,'c').replace(/š/g,'s').replace(/ž/g,'z').replace(/đ/g,'dj').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let D={brendovi:[],boje:{},proizvodi:[]},token='',flt={q:'',tip:'',brend:''},F=null,dirty=false,mt;
+const local={}; // slike koje su tek poslate, dok ih sajt ne prikaže
+const src=p=>local[p]||BASE+p;
+const brands=()=>[...BRENDOVI.map(([id,label])=>({id,label})),...(D.brendovi||[]).filter(b=>!BRENDOVI.some(x=>x[0]===b.id))];
+const colors=()=>({...(D.boje||{}),...BOJE});
+const brandName=id=>(brands().find(b=>b.id===id)||{}).label||id||'';
+const karta=p=>(p.fajlovi&&p.fajlovi.kartica)||'assets/proizvodi/'+p.slug+'/kartica.webp';
+const slike=p=>p.fajlovi&&p.fajlovi.slike&&p.fajlovi.slike.length?p.fajlovi.slike:Array.from({length:Math.max(1,p.slike||1)},(_,i)=>'assets/proizvodi/'+p.slug+'/'+(i+1)+'.webp');
+const pozadina=tip=>BASE+'assets/studio-'+(tip==='odeca'?'odeca':'pozadina')+'-600.webp'; // odeća ide bez postolja
+const stage=(cls,im,extra='')=>`<div class="stage ${cls}"><img class="bg" src="${pozadina(cls)}" alt="">${im?`<img class="im" src="${esc(im)}" alt="" loading="lazy">`:''}${extra}</div>`;
+const stCls=p=>p.prikaz==='foto'?'foto':p.tip==='odeca'?'odeca':'';
+function msg(t,bad,sticky){clearTimeout(mt);const m=$('#msg');m.hidden=!t;m.className=bad?'bad':'';m.innerHTML='<span></span>'+(bad?'<button>Zatvori</button>':'');m.firstChild.textContent=t||'';if(bad)m.lastChild.onclick=()=>msg('');if(t&&!bad&&!sticky)mt=setTimeout(()=>msg(''),5000);}
+const store=(k,v)=>{for(const s of [localStorage,sessionStorage])try{s.removeItem(k)}catch(e){}if(v)try{(v.trajno?localStorage:sessionStorage).setItem(k,v.t)}catch(e){}};
+const stored=k=>{for(const s of [()=>localStorage,()=>sessionStorage])try{const v=s().getItem(k);if(v)return v}catch(e){}return''};
+/* ---------- GitHub ---------- */
+class GErr extends Error{constructor(s,m){super(m);this.status=s}}
+async function gh(path,opt={},tk=token){
+  let r;try{r=await fetch(API+path,{method:opt.method||'GET',cache:'no-store',headers:{Accept:opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json',...(tk?{Authorization:'Bearer '+tk}:{})},body:opt.body?JSON.stringify(opt.body):undefined});}
+  catch(e){throw new GErr(0,'Nema veze sa internetom. Proveri mrežu i probaj ponovo.');}
+  if(!r.ok){const t={401:'Ključ više ne važi. Napravi novi u delu „Lozinka“.',403:'Ključ nema dozvolu za upis ili je dostignut GitHub limit. Probaj za nekoliko minuta.',404:'GitHub nije našao projekat ili fajl. Proveri da li ključ važi za topdrop.'}[r.status]||'GitHub je javio grešku '+r.status+'. Probaj ponovo.';throw new GErr(r.status,t);}
+  return opt.raw?r.text():r.json();
+}
+const parseKat=t=>JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+const writeKat=d=>'window.TD_DATA={"verzija":'+JSON.stringify(d.verzija)+',"brendovi":'+JSON.stringify(d.brendovi||[])+',"boje":'+JSON.stringify(d.boje||{})+',"proizvodi":[\n'+d.proizvodi.map(p=>JSON.stringify(p)).join(',\n')+'\n]};\n';
+/* Jedan upis = jedna izmena na GitHubu (kartica i slike zajedno). Uvek kreće od najnovijeg stanja. */
+async function commit(text,files,remove,tk=token){
+  const blobs=[];
+  for(const f of files)blobs.push({path:f.path,mode:'100644',type:'blob',sha:(await gh('/git/blobs',{method:'POST',body:{content:f.b64,encoding:'base64'}},tk)).sha});
+  return async change=>{
+    for(let i=0;;i++){
+      const head=(await gh('/git/ref/heads/'+BRANCH,{},tk)).object.sha;
+      const base=(await gh('/git/commits/'+head,{},tk)).tree.sha;
+      const tree=[...blobs];let d=null;
+      if(change){d=parseKat(await gh('/contents/katalog.js?ref='+head,{raw:true},tk));change(d);d.verzija=new Date().toISOString();tree.push({path:'katalog.js',mode:'100644',type:'blob',content:writeKat(d)});}
+      if(remove.length){const have=new Set((await gh('/git/trees/'+base+'?recursive=1',{},tk)).tree.map(x=>x.path));for(const p of remove)if(have.has(p))tree.push({path:p,mode:'100644',type:'blob',sha:null});}
+      const nt=(await gh('/git/trees',{method:'POST',body:{base_tree:base,tree}},tk)).sha;
+      const c=(await gh('/git/commits',{method:'POST',body:{message:text,tree:nt,parents:[head]}},tk)).sha;
+      try{await gh('/git/refs/heads/'+BRANCH,{method:'PATCH',body:{sha:c}},tk);return d;}
+      catch(e){if(i>1||![409,422].includes(e.status))throw e;}
+    }
+  };
+}
+async function save(text,files,remove,change){
+  if(PROBA){change(D);return;}
+  D=await(await commit(text,files,remove))(change);
+  waitLive(D.verzija);
+}
+let liveRun=0;
+async function waitLive(v){
+  const me=++liveRun;
+  for(let i=0;i<40;i++){
+    await new Promise(r=>setTimeout(r,8000));if(me!==liveRun)return;
+    try{const t=await(await fetch(BASE+'katalog.js?x='+Date.now(),{cache:'no-store'})).text();if(parseKat(t).verzija===v){msg('Izmena se vidi na sajtu.');return;}}catch(e){}
+  }
+  msg('Izmena je sačuvana, ali GitHub sporije osvežava sajt. Proveri za desetak minuta.');
+}
+/* ---------- Lozinka: ključ je zaključan lozinkom (AES-GCM) ---------- */
+async function aes(pass,salt,n){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass.normalize('NFC')),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:n},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function lock(t,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),n=800000;return{v:1,n,salt:b64(salt),iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(pass,salt,n),new TextEncoder().encode(t)))};}
+async function unlock(o,pass){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await aes(pass,unb64(o.salt),o.n),unb64(o.data)));}
+async function getLock(){
+  try{return JSON.parse(await gh('/contents/admin/kljuc.json?ref='+BRANCH,{raw:true},''));}catch(e){
+    const r=await fetch('kljuc.json?x='+Date.now(),{cache:'no-store'}).catch(()=>null);
+    if(r&&r.ok)return r.json();if(e.status===404)return null;throw e;}
+}
+/* ---------- Ekrani ---------- */
+function screenLogin(){
+  $('#nav').hidden=true;
+  app.innerHTML=`<div class="gate"><h1>Prijava</h1><form id="lf"><input type="text" name="username" autocomplete="username" value="topdrop" hidden><label class="f"><span>Lozinka</span><input class="in" id="lp" type="password" autocomplete="current-password" required></label><label class="check"><input type="checkbox" id="lr"> Zapamti me na ovom uređaju</label><p class="err" id="le" role="alert" hidden></p><button class="btn gold">Uđi</button></form><button class="link" id="ls">Prvo podešavanje ili nova lozinka</button></div>`;
+  $('#ls').onclick=()=>screenSetup(false);
+  $('#lf').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('#lf .btn'),er=$('#le');b.disabled=true;b.textContent='Proveravam…';er.hidden=true;
+    try{const o=await getLock();if(!o){screenSetup(false);return;}
+      let t;try{t=await unlock(o,$('#lp').value);}catch(x){throw new Error('Lozinka nije tačna. Proveri velika i mala slova.');}
+      const tr=$('#lr').checked;token=t;await start();store('td-admin',{t,trajno:tr});
+    }catch(x){token='';er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent='Uđi';}};
+  $('#lp').focus();
+}
+function screenSetup(back){
+  $('#nav').hidden=!back;
+  const url='https://github.com/settings/personal-access-tokens/new?name=TopDrop+admin&description=Panel+za+dodavanje+proizvoda&target_name='+OWNER+'&expires_in=366&contents=write';
+  app.innerHTML=`<div class="gate wide"><h1>Lozinka za panel</h1><p>Ovo se radi jednom. Posle toga vlasnik ulazi samo lozinkom.</p><ol class="steps"><li>Prijavi se na GitHub nalog <b>${OWNER}</b> i <a href="${url}" target="_blank" rel="noopener">otvori stranu za novi ključ</a>.</li><li>Kod „Repository access“ izaberi <b>Only select repositories</b>, pa <b>${REPO}</b>.</li><li>Kod „Permissions“ proveri da piše <b>Contents: Read and write</b>.</li><li>Klikni <b>Generate token</b> i kopiraj ključ u prvo polje ispod.</li></ol>
+  <form id="sf"><label class="f"><span>GitHub ključ</span><input class="in" id="st" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label><label class="f"><span>Nova lozinka za vlasnika</span><input class="in" id="s1" type="password" autocomplete="new-password" minlength="16" required><small class="note">Najmanje 16 znakova. Najbolje četiri ili pet nasumičnih reči koje nemaju veze jedna s drugom ni sa prodavnicom.</small></label><label class="f"><span>Ponovi lozinku</span><input class="in" id="s2" type="password" autocomplete="new-password" required></label><p class="err" id="se" role="alert" hidden></p><button class="btn gold">Sačuvaj lozinku</button></form><button class="link" id="sb">Nazad</button></div>`;
+  $('#sb').onclick=()=>back?screenList():screenLogin();
+  $('#sf').onsubmit=async e=>{e.preventDefault();const er=$('#se'),b=$('#sf .btn'),t=$('#st').value.trim(),p=$('#s1').value;er.hidden=true;
+    const bad=m=>{er.textContent=m;er.hidden=false;b.disabled=false;b.textContent='Sačuvaj lozinku';};
+    if(p.length<16)return bad('Lozinka mora da ima najmanje 16 znakova.');if(p!==$('#s2').value)return bad('Lozinke se ne poklapaju.');
+    if(PROBA)return bad('U probi se lozinka ne čuva. Ovo radi kad panel bude na sajtu.');
+    b.disabled=true;b.textContent='Čuvam…';
+    try{const o=await lock(t,p);await(await commit('Nova lozinka za admin panel',[{path:'admin/kljuc.json',b64:btoa(JSON.stringify(o))}],[],t))(null);token=t;store('td-admin',{t});await start();msg('Lozinka je sačuvana. Vlasniku pošalji adresu ove strane i lozinku.');}
+    catch(x){bad(x.message);}};
+}
+/* Brza izmena: brojevi, cena i stanje pravo iz liste, bez otvaranja proizvoda. */
+let Q=null;
+const qOpen=()=>{if(!Q||!Q.dirty)return false;msg(Q.saving?'Sačekaj da se izmena sačuva.':'Prvo sačuvaj izmenu ili klikni Odustani.',true);const b=$('.quick');if(b)b.scrollIntoView({block:'center'});return true;};
+const quickHtml=p=>`<form class="quick" id="qf" novalidate aria-label="Brza izmena"><fieldset><legend style="font-size:15px;margin-bottom:4px">${p.tip==='odeca'?'Veličine':'Brojevi'} na stanju</legend><p class="note">Klikni na ${p.tip==='odeca'?'veličinu koje':'broj kog'} trenutno nema. Precrtano se ne vidi na sajtu.</p><div class="chips" id="qv">${Q.sve.map(v=>chip(Q.velicine.includes(v),`data-v="${esc(v)}"`,esc(v))).join('')}</div></fieldset>
+  <div class="two"><label class="f"><span>Redovna cena</span><span class="unit"><input class="in" id="qr" inputmode="numeric" value="${esc(Q.redovna)}"><i>RSD</i></span></label><label class="f"><span>Akcijska cena</span><span class="unit"><input class="in" id="qa" inputmode="numeric" placeholder="Nema" value="${esc(Q.akcijska)}"><i>RSD</i></span></label></div>
+  <label class="sw"><input type="checkbox" id="qs" ${Q.naStanju?'checked':''}><span><b>Na stanju</b>Isključi ako trenutno nema nijednog broja.</span></label>
+  <p class="err" id="qe" role="alert" hidden></p><div class="sum"><button class="btn gold">Sačuvaj</button><button type="button" class="btn" id="qx">Odustani</button></div></form>`;
+function quickStart(p){
+  const ima=(p.velicine||[]).map(String);
+  Q={slug:p.slug,velicine:[...ima],sve:[...VEL[p.tip==='odeca'?'odeca':'obuca'],...ima.filter(v=>!VEL[p.tip==='odeca'?'odeca':'obuca'].includes(v))].sort((a,b)=>sizeKey(a)-sizeKey(b)),redovna:String(p.staraCena||p.cena||''),akcijska:String(p.staraCena?p.cena:''),naStanju:p.naStanju!==false,bezCene:!p.cena,dirty:false,saving:false};
+}
+function quickBind(draw){
+  const f=$('#qf');if(!f)return;const q=Q,ch=()=>{q.dirty=true;$('#qe').hidden=true;};
+  const close=()=>{const s=q.slug;Q=null;draw();const b=[...document.querySelectorAll('.qk')].find(x=>x.dataset.q===s);if(b)b.focus({preventScroll:true});};
+  $('#qv').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v,on=!q.velicine.includes(v);q.velicine=on?[...q.velicine,v]:q.velicine.filter(x=>x!==v);b.setAttribute('aria-pressed',on);ch();};
+  for(const [id,k] of [['qr','redovna'],['qa','akcijska']])$('#'+id).oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,7);q[k]=e.target.value;ch();};
+  $('#qs').onchange=e=>{q.naStanju=e.target.checked;ch();};
+  $('#qx').onclick=close;
+  if(q.saving)f.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+  f.onsubmit=async e=>{e.preventDefault();if(q.saving)return;const r=+q.redovna,a=+q.akcijska;
+    const bad=t=>{const x=$('#qe');if(x){x.textContent=t;x.hidden=false;}else msg(t,true);};
+    if(!q.velicine.length)return bad('Ostavi bar jedan broj. Ako nema nijednog, vrati brojeve i isključi „Na stanju“.');
+    if(!r&&(a||!q.bezCene))return bad('Upiši redovnu cenu.');if(a&&a>=r)return bad('Akcijska cena mora da bude manja od redovne.');
+    if(!q.dirty)return close();
+    const lock=on=>{q.saving=on;const x=$('#qf');if(x){x.querySelectorAll('button,input').forEach(b=>b.disabled=on);x.querySelector('.gold').textContent=on?'Čuvam…':'Sačuvaj';}};
+    lock(true);msg('');
+    try{const naziv=(D.proizvodi.find(p=>p.slug===q.slug)||{}).naziv||q.slug;
+      await save('Brza izmena: '+naziv,[],[],d=>{const p=d.proizvodi.find(x=>x.slug===q.slug);if(!p)throw new Error('Ovaj proizvod je u međuvremenu obrisan.');
+        p.velicine=[...q.velicine].sort((x,y)=>sizeKey(x)-sizeKey(y));p.cena=a||r||null;p.staraCena=a?r:null;p.naStanju=q.naStanju;});
+      if($('#rows'))close();else Q=null;msg(PROBA?'Sačuvano u probi. Na pravom sajtu bi se videlo za minut-dva.':'Sačuvano. Na sajtu se vidi za minut-dva…',false,!PROBA);
+    }catch(x){lock(false);bad(x.message||'Nešto nije uspelo. Probaj ponovo.');}};
+}
+function screenList(){
+  F=null;Q=null;dirty=false;$('#nav').hidden=false;
+  app.innerHTML=`<div class="lhead"><h1>Proizvodi</h1><button class="btn gold" id="add">Dodaj proizvod</button></div><div class="tools"><input class="in" id="q" type="search" placeholder="Traži po nazivu ili šifri" aria-label="Traži" value="${esc(flt.q)}"><select class="in" id="ft" aria-label="Vrsta"><option value="">Obuća i odeća</option><option value="obuca">Samo obuća</option><option value="odeca">Samo odeća</option></select><select class="in" id="fb" aria-label="Brend"><option value="">Svi brendovi</option>${brands().map(b=>`<option value="${esc(b.id)}">${esc(b.label)}</option>`).join('')}</select></div><p class="note count" id="n"></p><div id="rows"></div>`;
+  $('#ft').value=flt.tip;$('#fb').value=flt.brend;
+  const draw=()=>{const q=slugify(flt.q);const L=D.proizvodi.filter(p=>(!flt.tip||(p.tip||'obuca')===flt.tip)&&(!flt.brend||p.brend===flt.brend)&&(!q||slugify(p.naziv+' '+(p.sifra||'')).includes(q)));
+    const u=L.length%10,dd=L.length%100;$('#n').textContent=L.length+(u===1&&dd!==11?' proizvod':' proizvoda');
+    $('#rows').innerHTML=L.map(p=>`<div class="item"><button class="row" data-s="${esc(p.slug)}">${stage(stCls(p),src(karta(p)))}<span><strong>${esc(p.naziv)}</strong><small>${esc(brandName(p.brend))}, ${esc((p.velicine||[]).join(', '))}</small></span><span class="pr">${p.cena?rsd(p.cena):'Bez cene'}${p.staraCena?`<s>${rsd(p.staraCena)}</s>`:''}</span><span class="st ${p.naStanju===false?'off':''}">${p.naStanju===false?'Po porudžbini':'Na stanju'}</span></button><button type="button" class="btn qk" data-q="${esc(p.slug)}" aria-expanded="${!!Q&&Q.slug===p.slug}" aria-label="${p.tip==='odeca'?'Veličine':'Brojevi'} i cena: ${esc(p.naziv)}">${p.tip==='odeca'?'Veličine':'Brojevi'} i cena</button>${Q&&Q.slug===p.slug?quickHtml(p):''}</div>`).join('')||`<p style="padding:40px 0">${flt.tip==='odeca'&&!flt.q&&!flt.brend?'Još nema odeće. Klikni „Dodaj proizvod“ i izaberi Odeća.':'Nema proizvoda za ovu pretragu.'}</p>`;quickBind(draw);};
+  $('#q').oninput=e=>{flt.q=e.target.value;draw();};$('#ft').onchange=e=>{flt.tip=e.target.value;draw();};$('#fb').onchange=e=>{flt.brend=e.target.value;draw();};
+  $('#rows').onclick=e=>{const k=e.target.closest('.qk');if(k){if(qOpen())return;const same=Q&&Q.slug===k.dataset.q;Q=null;if(!same)quickStart(D.proizvodi.find(p=>p.slug===k.dataset.q));draw();const n=[...document.querySelectorAll('.qk')].find(x=>x.dataset.q===k.dataset.q);if(n)n.focus({preventScroll:true});const f=$('#qf');if(f)f.scrollIntoView({block:'nearest'});return;}
+    const r=e.target.closest('.row');if(r&&!qOpen())openForm(D.proizvodi.find(p=>p.slug===r.dataset.s));};
+  $('#add').onclick=()=>{if(!qOpen())openForm(null);};draw();
+}
+/* ---------- Slike ---------- */
+const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Slika ne može da se otvori. Probaj JPG ili PNG.'));i.src=u;});
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;};
+const toBlob=(c,t,q)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('Slika nije obrađena. Probaj manju.')),t,q));
+/* Safari ne ume da snimi webp, pa se tamo koristi jpg ili png. */
+async function encode(c,cut){let b=await toBlob(c,'image/webp',.86);if(b.type!=='image/webp')b=await toBlob(c,cut?'image/png':'image/jpeg',.86);return{blob:b,ext:{'image/webp':'webp','image/png':'png','image/jpeg':'jpg'}[b.type]};}
+/* Čita sliku, prepoznaje da li je bez pozadine i seče prazan prostor oko artikla. */
+/* Skida jednobojnu pozadinu bilo koje boje (i blag preliv ili senku). Boju uzima sa ivica slike i briše samo ono što se na ivice nadovezuje,
+   pa bela slova ili đon na beloj pozadini ostaju. Vraća null kad pozadina nije jednobojna. */
+function skiniPozadinu(c){
+  const w=c.width,h=c.height,N=w*h;if(w<40||h<40)return null;
+  const im=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h),d=im.data;
+  const B=[],st=Math.max(1,Math.round((w+h)/500));
+  for(const o of [1,4]){for(let x=o;x<w-o;x+=st)B.push([x,o],[x,h-1-o]);for(let y=o;y<h-o;y+=st)B.push([o,y],[w-1-o,y]);}
+  const px=(x,y,k)=>d[(y*w+x)*4+k],med=a=>a.sort((p,q)=>p-q)[a.length>>1];
+  const m0=[0,1,2].map(k=>med(B.map(b=>px(b[0],b[1],k))));
+  const base=(x,y)=>{const u=x/w*2-1,v=y/h*2-1;return[1,u,v,u*v,u*u,v*v];};
+  let M=m0.map(v=>[v,0,0,0,0,0]),lim=60,ok=B,sig=0;
+  const mod=(q,k)=>{const m=M[k];return m[0]+m[1]*q[1]+m[2]*q[2]+m[3]*q[3]+m[4]*q[4]+m[5]*q[5];};
+  const dist=b=>{const q=base(b[0],b[1]);return Math.max(...[0,1,2].map(k=>Math.abs(px(b[0],b[1],k)-mod(q,k))));};
+  for(let it=0;it<4;it++){
+    ok=B.filter(b=>dist(b)<lim);if(ok.length<B.length*.7)return null;
+    M=[0,1,2].map(k=>{const A=Array.from({length:6},()=>new Float64Array(7));
+      for(const b of ok){const q=base(b[0],b[1]),v=px(b[0],b[1],k);for(let i=0;i<6;i++){for(let j=0;j<6;j++)A[i][j]+=q[i]*q[j];A[i][6]+=q[i]*v;}}
+      for(let i=1;i<6;i++)A[i][i]+=ok.length*.004;
+      for(let i=0;i<6;i++){let p=i;for(let j=i+1;j<6;j++)if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;[A[i],A[p]]=[A[p],A[i]];for(let j=0;j<6;j++)if(j!==i){const f=A[j][i]/A[i][i];for(let l=i;l<7;l++)A[j][l]-=f*A[i][l];}}
+      return A.map((r,i)=>r[6]/r[i]);});
+    sig=Math.sqrt(ok.reduce((a,b)=>a+dist(b)**2,0)/ok.length);lim=Math.max(14,sig*3.5);
+  }
+  if(sig>9||B.filter(b=>dist(b)<lim).length<B.length*.75)return null;
+  const T=Math.min(26,Math.max(11,sig*4)),D8=new Uint8Array(N),L=new Uint8Array(N),neu=new Uint8Array(N);
+  const light=.3*m0[0]+.59*m0[1]+.11*m0[2]>140;
+  for(let y=0,i=0;y<h;y++){const v=y/h*2-1;const P=M.map(m=>[m[0]+m[2]*v+m[5]*v*v,m[1]+m[3]*v,m[4]]);
+    for(let x=0;x<w;x++,i++){const u=x/w*2-1,j=i*4;const e=[0,1,2].map(k=>d[j+k]-(P[k][0]+P[k][1]*u+P[k][2]*u*u));
+      const mx=Math.max(e[0],e[1],e[2]),mn=Math.min(e[0],e[1],e[2]);D8[i]=Math.min(255,Math.max(Math.abs(mx),Math.abs(mn)));L[i]=(d[j]*3+d[j+1]*6+d[j+2])/10;neu[i]=light&&mx<T&&mn>-70&&mx-mn<10?1:0;}}
+  const bg=new Uint8Array(N),S=new Int32Array(N);let n=0,cnt=0,dole=N;
+  const add=(i,from)=>{if(bg[i])return;if(D8[i]<T||(i>=dole&&from>=0&&neu[i]&&Math.abs(L[i]-L[from])<3)){bg[i]=1;S[n++]=i;cnt++;}};
+  for(let x=0;x<w;x++){add(x,-1);add(N-w+x,-1);}for(let y=0;y<h;y++){add(y*w,-1);add(y*w+w-1,-1);}
+  const siri=()=>{while(n){const i=S[--n],x=i%w;if(x)add(i-1,i);if(x<w-1)add(i+1,i);if(i>=w)add(i-w,i);if(i<N-w)add(i+w,i);}};siri();
+  /* senka se traži samo pri dnu artikla, da se ne okrnji svetao gornji deo */
+  if(light){let y0=h,y1=0;for(let y=0;y<h;y++){let a=0;for(let x=0;x<w;x++)a+=!bg[y*w+x];if(a>w*.01){if(y<y0)y0=y;y1=y;}}
+    dole=Math.round(y0+(y1-y0)*.72)*w;for(let i=dole;i<N;i++)if(bg[i])S[n++]=i;siri();}
+  /* sitne mrlje koje nisu deo artikla */
+  const lab=new Int32Array(N);let id=0;const area=[0];
+  for(let s0=0;s0<N;s0++)if(!bg[s0]&&!lab[s0]){id++;let a=0;lab[s0]=id;S[n++]=s0;while(n){const i=S[--n],x=i%w;a++;for(const j of [x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<N&&!bg[j]&&!lab[j]){lab[j]=id;S[n++]=j;}}area.push(a);}
+  const big=Math.max(...area);for(let i=0;i<N;i++)if(lab[i]&&area[lab[i]]<big*.01){bg[i]=1;cnt++;}
+  const part=1-cnt/N;if(part<.03||part>.93)return null;
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const j=i*4;if(bg[i]){d[j+3]=0;continue;}
+    let near=false;for(let r=1;r<3&&!near;r++)near=(x>=r&&bg[i-r])||(x+r<w&&bg[i+r])||(y>=r&&bg[i-r*w])||(y+r<h&&bg[i+r*w]);
+    if(near){const a=Math.min(1,Math.max(.12,D8[i]/60));if(a<1){const q=base(x,y);for(let k=0;k<3;k++)d[j+k]=(d[j+k]-(1-a)*mod(q,k))/a;d[j+3]=a*255;}}}
+  const o=canvas(w,h);o.getContext('2d').putImageData(im,0,0);return o;
+}
+async function readImg(url,skidaj=true){
+  const i=await loadImg(url),k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight));
+  const c=canvas(i.naturalWidth*k,i.naturalHeight*k),g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);
+  const d=g.getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height;let x0=w,y0=h,x1=-1,y1=-1,clear=0;
+  for(let y=0,p=3;y<h;y++)for(let x=0;x<w;x++,p+=4){if(d[p]>14){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}else clear++;}
+  if(x1<0)throw new Error('Slika je prazna.');
+  const cut=clear>w*h*.04;
+  if(!cut){const o=skidaj?skiniPozadinu(c):null;if(!o)return{c,cut};const r=await readImg(o.toDataURL('image/png'),false);return r.cut?{...r,alt:{c,cut:false}}:{c,cut};}
+  const o=canvas(x1-x0+1,y1-y0+1);o.getContext('2d').drawImage(c,-x0,-y0);return{c:o,cut};
+}
+function shrink(c,max){const k=Math.min(1,max/Math.max(c.width,c.height));if(k===1)return c;const o=canvas(c.width*k,c.height*k),g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,o.width,o.height);return o;}
+async function mailImg(r,tip){
+  const o=canvas(480,360),g=o.getContext('2d');g.imageSmoothingQuality='high';const cover=(im,w,h)=>{const k=Math.max(480/w,360/h);g.drawImage(im,(480-w*k)/2,(360-h*k)/2,w*k,h*k);};
+  if(r.cut){try{const bg=await loadImg(pozadina(tip));cover(bg,bg.naturalWidth,bg.naturalHeight);}catch(e){g.fillStyle='#151413';g.fillRect(0,0,480,360);}
+    const k=Math.min(400/r.c.width,(tip==='odeca'?320:250)/r.c.height),w=r.c.width*k,h=r.c.height*k;g.drawImage(r.c,(480-w)/2,(360-h)/2,w,h);}else cover(r.c,r.c.width,r.c.height);
+  return toBlob(o,'image/jpeg',.85);
+}
+/* ---------- Forma ---------- */
+function openForm(p){
+  F=p?{old:p,tip:p.tip==='odeca'?'odeca':'obuca',naziv:p.naziv,brend:p.brend,kat:p.kat||'',velicine:(p.velicine||[]).map(String),boje:[...(p.boje||[])],redovna:p.staraCena||p.cena||'',akcija:!!p.staraCena,akcijska:p.staraCena?p.cena:'',naStanju:p.naStanju!==false,limited:!!p.limited,istaknuto:!!p.istaknuto,opis:p.opis||'',prikaz:p.prikaz||'',pics:slike(p).map((x,i)=>({path:x,url:src(x),orig:i===0})),noviBrend:null,noveBoje:{}}
+   :{old:null,tip:flt.tip||'obuca',naziv:'',brend:'',kat:'',velicine:[],boje:[],redovna:'',akcija:false,akcijska:'',naStanju:true,limited:false,istaknuto:true,opis:'',prikaz:'',pics:[],noviBrend:null,noveBoje:{}};
+  dirty=false;drawForm();scrollTo(0,0);
+}
+const chip=(on,attr,html)=>`<button type="button" class="chip" aria-pressed="${on}" ${attr}>${html}</button>`;
+function drawForm(){
+  const f=F;
+  app.innerHTML=`<button class="link" id="back" style="margin-top:-12px">Svi proizvodi</button><h1 style="margin:6px 0 30px">${f.old?'Izmena proizvoda':'Novi proizvod'}</h1><div class="edit"><form class="form" id="pf" novalidate>
+  <fieldset id="xTip"><legend>${f.old?'Vrsta':'Šta dodaješ?'}</legend><div class="seg"><button type="button" data-tip="obuca">Obuća</button><button type="button" data-tip="odeca">Odeća</button></div></fieldset>
+  <fieldset id="xPics"><legend>Slike</legend><label class="drop" id="drop"><b>Izaberi jednu ili više slika</b><span class="note">PNG ili WebP. Prva slika ide na karticu, a jednobojna pozadina se skida sama.</span><input id="file" type="file" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label><div class="pics" id="pics"></div><p class="note" id="picNote" role="status" hidden></p></fieldset>
+  <label class="f" id="xNaziv"><span>Naziv</span><input class="in" id="naziv" maxlength="90" placeholder="${f.tip==='odeca'?'npr. Nike Tech Fleece duks':'npr. Nike Air Max 270 „Bela/Plava“'}" value="${esc(f.naziv)}"></label>
+  <fieldset id="xBrend"><legend>Brend</legend><div class="chips" id="brend"></div></fieldset>
+  <fieldset id="xKat"><legend>Kategorija</legend><div class="chips" id="kat"></div></fieldset>
+  <fieldset id="xVel"><legend>Veličine</legend><div class="chips" id="vel"></div></fieldset>
+  <fieldset id="xBoje"><legend>Boja</legend><div class="chips" id="boje"></div></fieldset>
+  <fieldset id="xCena"><legend>Cena</legend><div class="two"><label class="f"><span>Redovna cena</span><span class="unit"><input class="in" id="redovna" inputmode="numeric" placeholder="15200" value="${esc(f.redovna)}"><i>RSD</i></span></label><label class="f" id="akBox"><span>Akcijska cena</span><span class="unit"><input class="in" id="akcijska" inputmode="numeric" placeholder="12900" value="${esc(f.akcijska)}"><i>RSD</i></span></label></div><label class="sw"><input type="checkbox" id="akcija"><span><b>Na akciji</b><span id="pop">Redovna cena se precrta, a pored stoji akcijska.</span></span></label></fieldset>
+  <fieldset><legend>Prikaz na sajtu</legend><label class="sw"><input type="checkbox" id="naStanju"><span><b>Na stanju</b>Kad je isključeno, piše „Po porudžbini“ i ne može u korpu.</span></label><label class="sw"><input type="checkbox" id="istaknuto"><span><b>Istakni na početnoj</b>Ima prednost među preporučenim proizvodima.</span></label><label class="sw"><input type="checkbox" id="limited"><span><b>Limited</b>Dobija oznaku i ulazi u limited ponudu.</span></label></fieldset>
+  <label class="f"><span>Opis (nije obavezno)</span><textarea class="in" id="opis" maxlength="400">${esc(f.opis)}</textarea></label>
+  <div id="delBox"></div><div class="acts"><button class="btn gold" id="go">${f.old?'Sačuvaj':'Objavi na sajtu'}</button><button type="button" class="btn" id="cancel">Odustani</button>${f.old?'<button type="button" class="link" id="del" style="margin-left:auto;color:var(--red)">Obriši</button>':''}</div></form>
+  <aside class="side"><h2>Ovako će izgledati</h2><div id="prev"></div></aside></div>`;
+  for(const k of ['akcija','naStanju','istaknuto','limited']){$('#'+k).checked=f[k];$('#'+k).onchange=e=>{f[k]=e.target.checked;touch();};}
+  for(const k of ['naziv','opis'])$('#'+k).oninput=e=>{f[k]=e.target.value;touch();};
+  for(const k of ['redovna','akcijska'])$('#'+k).oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,7);f[k]=e.target.value;touch();};
+  $('#xTip').onclick=e=>{const t=e.target.dataset.tip;if(!t||t===f.tip)return;f.tip=t;f.velicine=[];f.kat='';$('#naziv').placeholder=t==='odeca'?'npr. Nike Tech Fleece duks':'npr. Nike Air Max 270 „Bela/Plava“';touch();};
+  $('#file').onchange=e=>{addPics([...e.target.files]);e.target.value='';};
+  const dr=$('#drop');dr.ondragover=e=>{e.preventDefault();dr.classList.add('over');};dr.ondragleave=()=>dr.classList.remove('over');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');addPics([...e.dataTransfer.files].filter(x=>/^image\//.test(x.type)));};
+  $('#pics').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+    if(b.dataset.a==='b'){const p=f.pics[i],{alt,...r}=p.r;b.disabled=true;const nr={...alt,alt:r};p.url=await pregled(nr);p.r=nr;p.cut=nr.cut;if(F===f)touch();return;}
+    if(b.dataset.a==='x')f.pics.splice(i,1);else f.pics.unshift(f.pics.splice(i,1)[0]);touch();};
+  $('#brend').onclick=e=>{const b=e.target.closest('[data-v]');if(b){f.brend=b.dataset.v;touch();}else if(e.target.closest('.add'))adder('brend');};
+  $('#kat').onclick=e=>{const b=e.target.closest('[data-v]');if(b){f.kat=b.dataset.v;touch();}};
+  $('#vel').onclick=e=>{const b=e.target.closest('[data-v]');if(b){const v=b.dataset.v;f.velicine=f.velicine.includes(v)?f.velicine.filter(x=>x!==v):[...f.velicine,v];touch();}else if(e.target.closest('[data-all]')){const a=VEL[f.tip].filter(v=>v!=='Univerzalna');f.velicine=a.every(v=>f.velicine.includes(v))?[]:a;touch();}else if(e.target.closest('.add'))adder('vel');};
+  $('#boje').onclick=e=>{const b=e.target.closest('[data-v]');if(b){const v=b.dataset.v;f.boje=f.boje.includes(v)?f.boje.filter(x=>x!==v):[...f.boje,v];touch();}else if(e.target.closest('.add'))adder('boje');};
+  const leave=()=>{if(!dirty)return screenList();confirmBox('Imaš izmene koje nisu sačuvane.','Izađi bez čuvanja',screenList);};
+  $('#back').onclick=$('#cancel').onclick=leave;
+  if(f.old)$('#del').onclick=()=>confirmBox('Obrisati „'+f.old.naziv+'“ i njegove slike sa sajta?','Da, obriši',remove);
+  $('#pf').onsubmit=e=>{e.preventDefault();publish();};
+  parts();
+}
+function confirmBox(t,yes,fn){const b=$('#delBox');b.innerHTML=`<div class="del" role="alertdialog"><p></p><button type="button" class="btn red">${yes}</button><button type="button" class="btn">Ne</button></div>`;b.querySelector('p').textContent=t;const [y,n]=b.querySelectorAll('button');y.onclick=fn;n.onclick=()=>b.innerHTML='';b.scrollIntoView({block:'center'});n.focus({preventScroll:true});}
+function adder(where){
+  const box=$('#x'+{brend:'Brend',vel:'Vel',boje:'Boje'}[where]);if(box.querySelector('.new'))return;
+  const d=document.createElement('div');d.className='new';d.innerHTML=`${where==='boje'?'<input type="color" value="#2b4c7e" aria-label="Izaberi nijansu">':''}<input class="in" maxlength="24" placeholder="${{brend:'Naziv brenda',vel:'npr. 46 ili 40.5',boje:'Naziv boje, npr. Teget'}[where]}" aria-label="Novo"><button type="button" class="btn">Dodaj</button>`;box.append(d);
+  const i=d.querySelector('.in');i.focus();
+  const ok=()=>{const v=i.value.trim();if(!v)return;const id=slugify(v);if(!id)return;
+    if(where==='vel'){if(!F.velicine.includes(v))F.velicine.push(v);}
+    if(where==='brend'){const x=id.replace(/-/g,''),ex=brands().find(b=>b.id===x);if(!ex)F.noviBrend={id:x,label:v};F.brend=x;}
+    if(where==='boje'){if(!colors()[id])F.noveBoje[id]=[v[0].toUpperCase()+v.slice(1),d.querySelector('[type=color]').value];if(!F.boje.includes(id))F.boje.push(id);}
+    d.remove();touch();};
+  d.querySelector('button').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok();}};
+}
+const pregled=async r=>URL.createObjectURL(await toBlob(shrink(r.c,900),r.cut?'image/png':'image/jpeg',.85));
+async function addPics(files){
+  for(const x of files){if(F.pics.length>=8){msg('Najviše 8 slika po proizvodu.',true);break;}
+    const f=F,u=URL.createObjectURL(x);try{const r=await readImg(u);if(f!==F)return;f.pics.push({r,cut:r.cut,url:await pregled(r)});touch();}
+    catch(e){msg(x.name+': '+e.message,true);}finally{URL.revokeObjectURL(u);}}
+}
+function touch(){dirty=true;parts();if($('#pf .err'))check(true);}
+const mainFoto=f=>{const m=f.pics[0];if(!m)return false;return m.r?!m.cut:m.orig?f.prikaz==='foto':m.cut===false;};
+function parts(){
+  const f=F,C={...colors(),...f.noveBoje},B=[...brands(),...(f.noviBrend?[f.noviBrend]:[])];
+  document.querySelectorAll('#xTip button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tip===f.tip));
+  $('#xKat').hidden=f.tip!=='odeca';$('#akBox').hidden=!f.akcija;
+  $('#pics').innerHTML=f.pics.map((p,i)=>`<div class="pic ${i?'':'main'}"><img src="${esc(p.url)}" alt="Slika ${i+1}">${i?`<button type="button" data-a="m" data-i="${i}">Stavi na karticu</button>`:'<span class="main-t">Na kartici</span>'}${p.r&&p.r.alt?`<button type="button" data-a="b" data-i="${i}">${p.cut?'Vrati pozadinu':'Skini pozadinu'}</button>`:''}<button type="button" data-a="x" data-i="${i}">Ukloni</button></div>`).join('');
+  const m0=f.pics[0],nt=$('#picNote');nt.textContent=!m0||!m0.r?'':m0.r.alt?(m0.cut?'Pozadina je skinuta. Ako fali deo artikla, klikni „Vrati pozadinu“.':'Slika popunjava celu karticu.'):m0.cut?'':'Pozadina nije jednobojna pa nije skinuta, slika će popuniti celu karticu. Za studio izgled ubaci sliku na jednobojnoj ili providnoj pozadini.';nt.hidden=!nt.textContent;
+  $('#brend').innerHTML=B.map(b=>chip(f.brend===b.id,`data-v="${esc(b.id)}"`,esc(b.label))).join('')+'<button type="button" class="chip add">Drugi brend</button>';
+  $('#kat').innerHTML=KATS.map(([v,l])=>chip(f.kat===v,`data-v="${v}"`,l)).join('');
+  $('#vel').innerHTML=[...VEL[f.tip],...f.velicine.filter(v=>!VEL[f.tip].includes(v))].map(v=>chip(f.velicine.includes(v),`data-v="${esc(v)}"`,esc(v))).join('')+'<button type="button" class="chip add" data-all>Sve</button><button type="button" class="chip add">Druga veličina</button>';
+  $('#boje').innerHTML=Object.entries(C).map(([v,c])=>chip(f.boje.includes(v),`data-v="${esc(v)}"`,`<i class="dot" style="background:${/^#[0-9a-f]{6}$/i.test(c[1])?c[1]:'#999'}"></i>${esc(c[0])}`)).join('')+'<button type="button" class="chip add">Druga boja</button>';
+  const r=+f.redovna,a=+f.akcijska,off=f.akcija&&r&&a&&a<r?Math.round((1-a/r)*100):0;
+  $('#pop').textContent=off?'Popust je '+off+'%.':'Redovna cena se precrta, a pored stoji akcijska.';
+  const bd=!f.naStanju?'Po porudžbini':f.limited?'Limited':off?'−'+off+'%':'';
+  $('#prev').innerHTML=`<div class="card">${stage(mainFoto(f)?'foto':f.tip==='odeca'?'odeca':'',f.pics[0]&&f.pics[0].url,bd?`<span class="bdg ${f.naStanju?'':'w'}">${bd}</span>`:'')}<div class="c"><span class="br">${esc((B.find(b=>b.id===f.brend)||{}).label||'Brend')}</span><span class="n">${esc(f.naziv||'Naziv proizvoda')}</span><span class="p">${off?rsd(a)+`<s>${rsd(r)}</s>`:r?rsd(r):'Cena'}</span></div></div>`;
+}
+function check(quiet){
+  document.querySelectorAll('#pf .err').forEach(e=>e.remove());const f=F,E=[];const bad=(id,t)=>E.push([id,t]);
+  if(!f.pics.length)bad('xPics','Dodaj bar jednu sliku.');if(f.naziv.trim().length<3)bad('xNaziv','Upiši naziv.');if(!f.brend)bad('xBrend','Izaberi brend.');
+  if(f.tip==='odeca'&&!f.kat)bad('xKat','Izaberi kategoriju.');if(!f.velicine.length)bad('xVel','Izaberi bar jednu veličinu.');if(!f.boje.length)bad('xBoje','Izaberi bar jednu boju.');
+  if(!+f.redovna)bad('xCena','Upiši redovnu cenu.');else if(f.akcija&&!+f.akcijska)bad('xCena','Upiši akcijsku cenu ili isključi akciju.');else if(f.akcija&&+f.akcijska>=+f.redovna)bad('xCena','Akcijska cena mora da bude manja od redovne.');
+  for(const [id,t] of E){const e=document.createElement('p');e.className='err';e.setAttribute('role','alert');e.textContent=t;$('#'+id).append(e);}
+  if(E.length&&!quiet)$('#'+E[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return!E.length;
+}
+const sizeKey=z=>{const n=parseFloat(z);if(!isNaN(n)&&/^\d/.test(z)&&!/XL/i.test(z))return n;const i=VEL.odeca.indexOf(z);return 1000+(i<0?99:i);};
+function nextSifra(d,brend){
+  const mine=d.proizvodi.filter(p=>p.brend===brend&&/^TD-[A-Z0-9]+-\d+$/.test(p.sifra||''));
+  let code=mine.length?mine[0].sifra.split('-')[1]:'';
+  if(!code){const used=new Set(d.proizvodi.filter(p=>p.brend!==brend).map(p=>(p.sifra||'').split('-')[1]));const s=brend.toUpperCase().replace(/[^A-Z0-9]/g,'')||'XX';code=s.slice(0,2);for(let i=2;used.has(code)&&i<=s.length;i++)code=s.slice(0,i+1);if(used.has(code))code+='X';}
+  const n=Math.max(0,...d.proizvodi.filter(p=>(p.sifra||'').startsWith('TD-'+code+'-')).map(p=>+p.sifra.split('-')[2]||0));return'TD-'+code+'-'+String(n+1).padStart(3,'0');
+}
+function busy(on,t){document.querySelectorAll('#pf button,#pf input,#pf textarea,#back').forEach(b=>b.disabled=on);if(t)$('#go').textContent=t;}
+async function publish(){
+  if(!check())return;const f=F,label=$('#go').textContent;msg('');busy(true,'Pripremam slike…');
+  try{
+    const stamp=Date.now().toString(36);let slug=f.old&&f.old.slug;
+    if(!slug){const s=slugify(f.naziv)||'proizvod';slug=D.proizvodi.some(p=>p.slug===s)?s+'-'+stamp:s;}
+    const dir='assets/proizvodi/'+slug+'/',files=[],paths=[];
+    const push=async(name,blob)=>{const path=dir+name;files.push({path,b64:b64(await blob.arrayBuffer())});local[path]=URL.createObjectURL(blob);return path;};
+    for(let i=0;i<f.pics.length;i++){const p=f.pics[i];if(p.path){paths.push(p.path);continue;}const e=await encode(shrink(p.r.c,1200),p.cut);paths.push(await push(stamp+'-'+(i+1)+'.'+e.ext,e.blob));}
+    const m=f.pics[0];let fj=null,prikaz=f.prikaz;
+    if(m.orig&&f.old&&(f.old.tip||'obuca')===f.tip)fj={kartica:karta(f.old),mail:(f.old.fajlovi&&f.old.fajlovi.mail)||dir+'mail.jpg'};
+    else{const r=m.r||await readImg(m.url,false);prikaz=r.cut?'':'foto';const e=await encode(shrink(r.c,640),r.cut);fj={kartica:await push(stamp+'-kartica.'+e.ext,e.blob),mail:await push(stamp+'-mail.jpg',await mailImg(r,f.tip))};}
+    fj.slike=paths;
+    const np={...(f.old||{}),naziv:f.naziv.trim(),slug,brend:f.brend,tip:f.tip,kat:f.tip==='odeca'?f.kat:'patike',cena:f.akcija?+f.akcijska:+f.redovna,staraCena:f.akcija?+f.redovna:null,boje:f.boje,velicine:[...f.velicine].sort((a,b)=>sizeKey(a)-sizeKey(b)),slike:paths.length,fajlovi:fj,naStanju:f.naStanju,limited:f.limited,istaknuto:f.istaknuto,opis:f.opis.trim()};
+    if(prikaz)np.prikaz=prikaz;else delete np.prikaz;
+    const keep=new Set([...paths,fj.kartica,fj.mail]);
+    const gone=f.old?[...slike(f.old),karta(f.old),(f.old.fajlovi&&f.old.fajlovi.mail)||dir+'mail.jpg'].filter(x=>!keep.has(x)):[];
+    busy(true,'Šaljem na sajt…');
+    await save((f.old?'Izmena: ':'Novi proizvod: ')+np.naziv,files,gone,d=>{
+      if(f.noviBrend&&f.brend===f.noviBrend.id&&!(d.brendovi||[]).some(b=>b.id===f.brend))(d.brendovi=d.brendovi||[]).push(f.noviBrend);
+      d.boje=d.boje||{};for(const c of f.boje)if(f.noveBoje[c])d.boje[c]=f.noveBoje[c];
+      const i=d.proizvodi.findIndex(p=>p.slug===slug);const x={...np};if(!x.sifra)x.sifra=nextSifra(d,x.brend);
+      if(i>=0)d.proizvodi[i]=x;else d.proizvodi.unshift(x);});
+    screenList();scrollTo(0,0);msg(PROBA?'Dodato u probi. Na pravom sajtu bi se videlo za minut-dva.':'Sačuvano. Na sajtu se vidi za minut-dva…',false,!PROBA);
+  }catch(e){busy(false,label);parts();msg(e.message||'Nešto nije uspelo. Probaj ponovo.',true);}
+}
+async function remove(){
+  const p=F.old;busy(true,'Brišem…');
+  try{await save('Obrisano: '+p.naziv,[],[...new Set([...slike(p),karta(p),(p.fajlovi&&p.fajlovi.mail)||'assets/proizvodi/'+p.slug+'/mail.jpg'])],d=>{d.proizvodi=d.proizvodi.filter(x=>x.slug!==p.slug);});
+    screenList();msg(PROBA?'Obrisano u probi.':'Obrisano. Sa sajta nestaje za minut-dva…',false,!PROBA);}
+  catch(e){busy(false,'Sačuvaj');msg(e.message,true);}
+}
+/* ---------- Start ---------- */
+async function start(){const head=(await gh('/git/ref/heads/'+BRANCH)).object.sha;D=parseKat(await gh('/contents/katalog.js?ref='+head,{raw:true}));screenList();}
+$('#home').onclick=e=>{e.preventDefault();if(F)$('#back').click();else if((token||PROBA)&&!qOpen())screenList();};
+$('#toSet').onclick=()=>qOpen()?0:F&&dirty?$('#back').click():(F=null,screenSetup(true));
+$('#out').onclick=()=>{if(qOpen())return;Q=null;if(F&&dirty)return $('#back').click();store('td-admin');token='';F=null;PROBA?msg('U probi nema prijave.'):screenLogin();};
+addEventListener('beforeunload',e=>{if((F&&dirty)||(Q&&Q.dirty))e.preventDefault();});
+(async()=>{
+  if(PROBA){$('#proba').hidden=false;$('#site').hidden=true;Object.assign(local,await(await fetch('slike.json')).json());for(const k of Object.keys(local))for(const n of [1,2])local[k.replace('kartica',n)]=local[k];D=parseKat(await(await fetch('katalog.js')).text());return screenList();}
+  token=stored('td-admin');
+  if(token){try{return await start();}catch(e){if(e.status===401)store('td-admin');token='';msg(e.message,true);}}
+  let o;try{o=await getLock();}catch(e){o=1;}o?screenLogin():screenSetup(false);
+})();
+}
+</script>
+</body>
+</html>
