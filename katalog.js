@@ -1,5 +1,5 @@
-window.TD_DATA={"verzija":"start","brendovi":[],"boje":{},"proizvodi":[
-{"sifra":"TD-JD-001","naziv":"Air Jordan 4 Retro „Military Black“","slug":"air-jordan-4-military-black","brend":"jordan","cena":12900,"staraCena":15200,"boje":["bela"],"velicine":["36","38","39","40"],"slike":1,"naStanju":true,"limited":false,"istaknuto":true,"opis":""},
+window.TD_DATA={"verzija":"2026-12-25T12:45:05.176Z","brendovi":[],"boje":{},"proizvodi":[
+{"sifra":"TD-JD-001","naziv":"Air Jordan 4 Retro „Military Black“","slug":"air-jordan-4-military-black","brend":"jordan","cena":12900,"staraCena":15200,"boje":["bela"],"velicine":["35","36","38","39","40"],"slike":1,"naStanju":true,"limited":false,"istaknuto":true,"opis":""},
 {"sifra":"TD-JD-002","naziv":"Air Jordan 4 Retro „White Cement“","slug":"air-jordan-4-white-cement","brend":"jordan","cena":12900,"staraCena":15200,"boje":["bela"],"velicine":["40"],"slike":1,"naStanju":true,"limited":false,"istaknuto":true,"opis":""},
 {"sifra":"TD-JD-003","naziv":"Air Jordan 4 Retro „Braon/Crna“","slug":"air-jordan-4-braon-crna","brend":"jordan","cena":12900,"staraCena":15200,"boje":["braon"],"velicine":["36","37","38","39","40","41"],"slike":1,"naStanju":true,"limited":false,"istaknuto":true,"opis":""},
 {"sifra":"TD-JD-004","naziv":"Air Jordan 4 Retro „Black Cat“","slug":"air-jordan-4-black-cat","brend":"jordan","cena":12900,"staraCena":15200,"boje":["crna"],"velicine":["36","38","39"],"slike":1,"naStanju":true,"limited":false,"istaknuto":true,"opis":""},
